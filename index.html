@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ed">
+  <meta name="description" content="TrackCard – Deine digitale Mobilitätsplattform für den Schulalltag">
+  <title>TrackCard – Dein Weg. Deine Karte. Dein Überblick.</title>
+  <link rel="icon" type="image/jpeg" href="assets/image.jpg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard" aria-label="TrackCard Dashboard">
+      <img src="assets/image.jpg" alt="" class="brand-mark">
+      <span>TrackCard<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="side-nav" aria-label="Hauptnavigation">
+      <a href="#dashboard" data-view="dashboard" class="active" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#grid"/></svg><span>Dashboard</span></a>
+      <a href="#live" data-view="live" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#track"/></svg><span>Live-Karte</span></a>
+      <a href="#routes" data-view="routes" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#route"/></svg><span>Routenplaner</span></a>
+      <a href="#school" data-view="school" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#school"/></svg><span>Mein Schulweg</span></a>
+      <a href="#stops" data-view="stops" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#pin"/></svg><span>Haltestellen</span></a>
+      <a href="#wallet" data-view="wallet" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#wallet"/></svg><span>Wallet</span></a>
+      <a href="#shop" data-view="shop" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#ticket"/></svg><span>Ticket-Shop</span></a>
+      <a href="#statistics" data-view="statistics" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#chart"/></svg><span>Statistiken</span></a>
+      <a href="#settings" data-view="settings" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#settings"/></svg><span>Einstellungen</span></a>
+    </nav>
+    <button class="sidebar-profile" type="button" data-go="settings">
+      <span class="avatar" id="sidebar-avatar">TC</span>
+      <span><strong id="sidebar-name">TrackCard Nutzer</strong><small>Schülerprofil</small></span>
+      <svg aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg>
+    </button>
+    <a class="app-presentation-link" href="website.html">Zur Präsentations-Webseite <span>↗</span></a>
+  </aside>
+
+  <main class="app-main">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Navigation öffnen">
+        <svg aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
+      </button>
+      <div class="topbar-title"><strong id="view-title">Dashboard</strong><span id="view-subtitle">Dein Schulweg im Überblick</span></div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="theme-button" type="button" aria-label="Design wechseln"><svg aria-hidden="true"><use href="assets/icons.svg#moon"/></svg></button>
+        <button class="icon-button notification-button" type="button" data-go="notifications" aria-label="Benachrichtigungen">
+          <svg aria-hidden="true"><use href="assets/icons.svg#bell"/></svg><span class="notification-dot" id="notification-dot"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="view-container">
+      <section class="view active" id="dashboard"></section>
+      <section class="view" id="live"></section>
+      <section class="view" id="routes"></section>
+      <section class="view" id="school"></section>
+      <section class="view" id="stops"></section>
+      <section class="view" id="wallet"></section>
+      <section class="view" id="shop"></section>
+      <section class="view" id="statistics"></section>
+      <section class="view" id="settings"></section>
+      <section class="view" id="notifications"></section>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile Navigation">
+    <a href="#dashboard" data-view="dashboard" class="active" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#grid"/></svg><span>Dashboard</span></a>
+    <a href="#live" data-view="live" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#track"/></svg><span>Live</span></a>
+    <a href="#routes" data-view="routes" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#route"/></svg><span>Route</span></a>
+    <a href="#wallet" data-view="wallet" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#wallet"/></svg><span>Wallet</span></a>
+    <a href="#settings" data-view="settings" data-nav><svg aria-hidden="true"><use href="assets/icons.svg#settings"/></svg><span>Mehr</span></a>
+  </nav>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/routes.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/statistics.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/school.js"></script>
+  <script src="js/stops.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
